@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PortAventura World – Samuel Méndez Cañete</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rojo: #c8102e;
+    --oro: #f5a623;
+    --azul: #003087;
+    --turquesa: #00b5cc;
+    --oscuro: #0d0d0d;
+    --gris: #1a1a2e;
+    --blanco: #f9f7f2;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Montserrat', sans-serif; background: var(--oscuro); color: var(--blanco); overflow-x: hidden; }
+
+  /* ══════════ HEADER ══════════ */
+  header {
+    position: relative; height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; overflow: hidden;
+  }
+  .header-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: linear-gradient(135deg, #0d0d0d 0%, #1a0a0a 30%, #0a0020 70%, #000d1a 100%);
+  }
+  .header-bg::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 20% 50%, rgba(200,16,46,0.3) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(0,183,204,0.2) 0%, transparent 50%),
+                radial-gradient(ellipse at 60% 80%, rgba(245,166,35,0.15) 0%, transparent 50%);
+  }
+  .stars {
+    position: absolute; inset: 0; overflow: hidden;
+  }
+  .star {
+    position: absolute; background: white; border-radius: 50%;
+    animation: twinkle 3s infinite alternate;
+  }
+  @keyframes twinkle { 0%{opacity:.2} 100%{opacity:1} }
+  header .logo-wrap { position: relative; z-index: 2; }
+  .logo-pa {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 10vw, 8rem);
+    letter-spacing: 4px;
+    background: linear-gradient(135deg, #fff 0%, var(--oro) 40%, var(--rojo) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    text-shadow: none;
+    animation: fadeUp .8s ease both;
+  }
+  .logo-sub {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.2rem, 4vw, 2.5rem);
+    letter-spacing: 12px;
+    color: rgba(255,255,255,0.6);
+    animation: fadeUp 1s .2s ease both;
+  }
+  .logo-world {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    letter-spacing: 8px;
+    color: var(--oro);
+    animation: fadeUp 1s .4s ease both;
+  }
+  .header-desc {
+    margin-top: 1.5rem; font-size: clamp(.9rem, 2vw, 1.1rem);
+    color: rgba(255,255,255,.7); font-weight: 300; letter-spacing: 2px;
+    animation: fadeUp 1s .6s ease both;
+  }
+  .header-badge {
+    margin-top: 1rem;
+    display: inline-block;
+    background: linear-gradient(135deg, var(--rojo), #8b0018);
+    color: white; font-size: .85rem; font-weight: 700;
+    letter-spacing: 2px; padding: .4rem 1.2rem; border-radius: 30px;
+    animation: fadeUp 1s .8s ease both;
+  }
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    z-index: 2; color: rgba(255,255,255,.4); font-size: .75rem; letter-spacing: 3px;
+    animation: bounce 2s infinite;
+  }
+  .scroll-hint::after { content:'↓'; display:block; text-align:center; font-size: 1.4rem; }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-8px)} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ══════════ NAV ══════════ */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,13,13,.95); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,16,46,.3);
+    padding: .7rem 2rem; display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--oro); letter-spacing: 3px; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    color: rgba(255,255,255,.7); text-decoration: none; font-size: .8rem;
+    font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    transition: color .3s;
+  }
+  .nav-links a:hover { color: var(--oro); }
+  .nav-author { font-size: .75rem; color: rgba(255,255,255,.4); letter-spacing: 1px; }
+
+  /* ══════════ SECCIONES ══════════ */
+  section { padding: 6rem 2rem; max-width: 1300px; margin: 0 auto; }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    letter-spacing: 4px;
+    background: linear-gradient(135deg, #fff, var(--oro));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: .5rem;
+  }
+  .section-line {
+    width: 80px; height: 3px;
+    background: linear-gradient(90deg, var(--rojo), var(--oro));
+    border-radius: 2px; margin-bottom: 3rem;
+  }
+  .section-subtitle { color: rgba(255,255,255,.5); font-size: .95rem; letter-spacing: 1px; margin-bottom: 3rem; }
+
+  /* ══════════ PARQUES GRID ══════════ */
+  .parks-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2rem;
+  }
+  .park-card {
+    position: relative; border-radius: 20px; overflow: hidden;
+    cursor: pointer; transition: transform .4s, box-shadow .4s;
+    min-height: 420px;
+    box-shadow: 0 10px 40px rgba(0,0,0,.5);
+  }
+  .park-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 20px 60px rgba(0,0,0,.7); }
+  .park-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+  .park-card:hover img { transform: scale(1.08); }
+  .park-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,.92) 0%, rgba(0,0,0,.3) 50%, transparent 100%);
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 2rem;
+    transition: background .3s;
+  }
+  .park-card:hover .park-overlay { background: linear-gradient(to top, rgba(0,0,0,.97) 0%, rgba(0,0,0,.5) 60%, transparent 100%); }
+  .park-badge {
+    display: inline-block; padding: .3rem .8rem; border-radius: 20px;
+    font-size: .65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: .8rem; width: fit-content;
+  }
+  .badge-green { background: rgba(0,183,100,.2); border: 1px solid #00b764; color: #00e077; }
+  .badge-blue { background: rgba(0,181,204,.2); border: 1px solid var(--turquesa); color: var(--turquesa); }
+  .badge-red { background: rgba(200,16,46,.2); border: 1px solid var(--rojo); color: #ff4060; }
+  .park-name {
+    font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem;
+    letter-spacing: 3px; color: white; line-height: 1;
+    margin-bottom: .5rem;
+  }
+  .park-desc { color: rgba(255,255,255,.7); font-size: .85rem; line-height: 1.6; margin-bottom: 1.2rem; }
+  .park-stats { display: flex; gap: 1.5rem; margin-bottom: 1rem; }
+  .stat { text-align: center; }
+  .stat-val { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: var(--oro); }
+  .stat-lbl { font-size: .65rem; color: rgba(255,255,255,.5); letter-spacing: 1px; }
+  .park-btn {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .7rem 1.5rem; border: none; border-radius: 30px;
+    font-family: 'Montserrat', sans-serif; font-weight: 700;
+    font-size: .8rem; letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer; transition: all .3s; width: fit-content;
+  }
+  .btn-green { background: linear-gradient(135deg, #00b764, #007a40); color: white; }
+  .btn-blue { background: linear-gradient(135deg, var(--turquesa), #0085a0); color: white; }
+  .btn-red { background: linear-gradient(135deg, var(--rojo), #8b0018); color: white; }
+  .park-btn:hover { transform: scale(1.05); filter: brightness(1.2); }
+
+  /* ══════════ MODAL ══════════ */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(0,0,0,.92); backdrop-filter: blur(8px);
+    display: none; align-items: flex-start; justify-content: center;
+    padding: 2rem; overflow-y: auto;
+  }
+  .modal-overlay.active { display: flex; animation: fadeIn .3s ease; }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  .modal {
+    background: #111; border-radius: 24px; max-width: 1100px; width: 100%;
+    overflow: hidden; position: relative; margin: auto;
+    box-shadow: 0 30px 80px rgba(0,0,0,.8);
+    animation: slideUp .4s ease;
+  }
+  @keyframes slideUp { from{transform:translateY(40px);opacity:0} to{transform:translateY(0);opacity:1} }
+  .modal-header {
+    position: relative; height: 300px; overflow: hidden;
+  }
+  .modal-header img { width: 100%; height: 100%; object-fit: cover; }
+  .modal-header-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, #111 0%, transparent 60%);
+    display: flex; align-items: flex-end; padding: 2rem 2.5rem;
+  }
+  .modal-title { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; letter-spacing: 4px; color: white; }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: rgba(0,0,0,.7); border: 1px solid rgba(255,255,255,.2);
+    color: white; width: 44px; height: 44px; border-radius: 50%;
+    font-size: 1.3rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: background .3s; z-index: 10;
+  }
+  .modal-close:hover { background: var(--rojo); }
+  .modal-body { padding: 2rem 2.5rem; }
+  .modal-intro { color: rgba(255,255,255,.7); font-size: .95rem; line-height: 1.8; margin-bottom: 2rem; }
+  .modal-stats-row {
+    display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2.5rem;
+  }
+  .modal-stat {
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+    border-radius: 12px; padding: .8rem 1.2rem; text-align: center; flex: 1; min-width: 100px;
+  }
+  .modal-stat-val { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--oro); }
+  .modal-stat-lbl { font-size: .65rem; color: rgba(255,255,255,.4); letter-spacing: 1px; text-transform: uppercase; }
+  .attractions-title {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--oro);
+    letter-spacing: 3px; margin-bottom: 1.5rem;
+  }
+  .attractions-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+  .attr-card {
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+    border-radius: 16px; overflow: hidden; cursor: pointer;
+    transition: all .3s;
+  }
+  .attr-card:hover { background: rgba(255,255,255,.08); transform: translateY(-4px); border-color: rgba(245,166,35,.4); }
+  .attr-card img { width: 100%; height: 160px; object-fit: cover; }
+  .attr-info { padding: 1rem; }
+  .attr-name { font-weight: 700; font-size: .9rem; margin-bottom: .3rem; color: white; }
+  .attr-zone { font-size: .7rem; color: rgba(255,255,255,.4); letter-spacing: 1px; text-transform: uppercase; }
+  .attr-intensity {
+    display: inline-block; margin-top: .5rem;
+    padding: .2rem .6rem; border-radius: 20px; font-size: .65rem; font-weight: 700; letter-spacing: 1px;
+  }
+  .int-extreme { background: rgba(200,16,46,.3); color: #ff4060; border: 1px solid var(--rojo); }
+  .int-moderate { background: rgba(245,166,35,.2); color: var(--oro); border: 1px solid var(--oro); }
+  .int-family { background: rgba(0,183,100,.2); color: #00e077; border: 1px solid #00b764; }
+  .attr-more { font-size: .72rem; color: rgba(255,255,255,.35); margin-top: .4rem; }
+
+  /* ══════════ ATTR MODAL ══════════ */
+  .attr-modal-overlay {
+    position: fixed; inset: 0; z-index: 1999;
+    background: rgba(0,0,0,.95); backdrop-filter: blur(12px);
+    display: none; align-items: center; justify-content: center;
+    padding: 2rem; overflow-y: auto;
+  }
+  .attr-modal-overlay.active { display: flex; animation: fadeIn .25s ease; }
+  .attr-modal {
+    background: #111; border-radius: 20px; max-width: 700px; width: 100%;
+    overflow: hidden; position: relative;
+    box-shadow: 0 30px 80px rgba(0,0,0,.9);
+    animation: slideUp .35s ease;
+  }
+  .attr-modal-header { position: relative; height: 280px; overflow: hidden; }
+  .attr-modal-header img { width: 100%; height: 100%; object-fit: cover; }
+  .attr-modal-header-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, #111 0%, transparent 55%);
+    display: flex; align-items: flex-end; padding: 1.5rem 2rem;
+  }
+  .attr-modal-title { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; letter-spacing: 3px; color: white; }
+  .attr-modal-body { padding: 1.5rem 2rem 2rem; }
+  .attr-modal-desc { color: rgba(255,255,255,.75); font-size: .9rem; line-height: 1.8; margin-bottom: 1.5rem; }
+  .char-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin-bottom: 1.5rem;
+  }
+  .char-item {
+    background: rgba(255,255,255,.05); border-radius: 10px; padding: .8rem 1rem;
+    border-left: 3px solid var(--oro);
+  }
+  .char-label { font-size: .65rem; color: rgba(255,255,255,.4); letter-spacing: 1px; text-transform: uppercase; }
+  .char-value { font-weight: 700; font-size: .95rem; color: white; margin-top: .2rem; }
+  .attr-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: rgba(0,0,0,.7); border: 1px solid rgba(255,255,255,.2);
+    color: white; width: 40px; height: 40px; border-radius: 50%;
+    font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: background .3s; z-index: 10;
+  }
+  .attr-close:hover { background: var(--rojo); }
+
+  /* ══════════ INFO RESORT ══════════ */
+  .resort-section { background: rgba(255,255,255,.02); border-top: 1px solid rgba(255,255,255,.05); padding: 6rem 0; }
+  .resort-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+  .info-card {
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+    border-radius: 16px; padding: 2rem; text-align: center;
+    transition: border-color .3s, transform .3s;
+  }
+  .info-card:hover { border-color: rgba(245,166,35,.4); transform: translateY(-5px); }
+  .info-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .info-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 2px; color: var(--oro); margin-bottom: .5rem; }
+  .info-text { color: rgba(255,255,255,.6); font-size: .85rem; line-height: 1.7; }
+
+  /* ══════════ FOOTER ══════════ */
+  footer {
+    border-top: 1px solid rgba(255,255,255,.08);
+    padding: 3rem 2rem; text-align: center;
+  }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 4px; color: var(--oro); margin-bottom: .5rem; }
+  .footer-author {
+    font-size: .85rem; color: rgba(255,255,255,.4); letter-spacing: 1px;
+    margin-bottom: 1rem;
+  }
+  .footer-author strong { color: rgba(255,255,255,.8); }
+  .footer-location { font-size: .75rem; color: rgba(255,255,255,.3); }
+
+  /* ══════════ RESPONSIVE ══════════ */
+  @media(max-width:768px) {
+    .nav-links { display: none; }
+    .parks-grid { grid-template-columns: 1fr; }
+    .char-grid { grid-template-columns: 1fr; }
+    .modal-body { padding: 1.5rem; }
+    .modal-title { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<header>
+  <div class="header-bg"></div>
+  <div class="stars" id="stars"></div>
+  <div class="logo-wrap">
+    <div class="logo-sub">BIENVENIDO A</div>
+    <div class="logo-pa">PortAventura</div>
+    <div class="logo-world">WORLD</div>
+    <p class="header-desc">El resort de ocio número uno de Europa · Costa Dorada, Tarragona</p>
+    <span class="header-badge">⭐ 30 ANIVERSARIO 2025</span>
+  </div>
+  <div class="scroll-hint">EXPLORAR</div>
+</header>
+
+<!-- ══════════ NAV ══════════ -->
+<nav>
+  <span class="nav-brand">PA WORLD</span>
+  <div class="nav-links">
+    <a href="#parques">Parques</a>
+    <a href="#resort">El Resort</a>
+    <a href="#historia">Historia</a>
+    <a href="#visita">Visita</a>
+  </div>
+  <span class="nav-author">Samuel Méndez Cañete</span>
+</nav>
+
+<!-- ══════════ INTRO ══════════ -->
+<section id="intro" style="text-align:center; padding-top: 5rem;">
+  <div class="section-title">EL DESTINO DEFINITIVO</div>
+  <div class="section-line" style="margin: 0 auto 2rem;"></div>
+  <p style="max-width:800px; margin: 0 auto; color: rgba(255,255,255,.65); font-size:1rem; line-height:1.9;">
+    PortAventura World es el mayor resort de ocio de España y uno de los más visitados de Europa.
+    Situado en Salou y Vila-seca (Tarragona), en plena Costa Daurada, el complejo reúne tres parques únicos,
+    más de 10 hoteles temáticos, espectáculos, gastronomía internacional y experiencias para todas las edades.
+    Celebra su <strong style="color:var(--oro)">30º Aniversario en 2025</strong>, con más novedades y emociones que nunca.
+  </p>
+  <div style="display:flex; justify-content:center; gap:3rem; flex-wrap:wrap; margin-top: 3rem;">
+    <div style="text-align:center;">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--oro)">3</div>
+      <div style="font-size:.75rem;color:rgba(255,255,255,.4);letter-spacing:2px">PARQUES</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--oro)">+4M</div>
+      <div style="font-size:.75rem;color:rgba(255,255,255,.4);letter-spacing:2px">VISITANTES/AÑO</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--oro)">10+</div>
+      <div style="font-size:.75rem;color:rgba(255,255,255,.4);letter-spacing:2px">HOTELES</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--oro)">30</div>
+      <div style="font-size:.75rem;color:rgba(255,255,255,.4);letter-spacing:2px">AÑOS DE HISTORIA</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--oro)">+5km</div>
+      <div style="font-size:.75rem;color:rgba(255,255,255,.4);letter-spacing:2px">MONTAÑAS RUSAS</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ LOS 3 PARQUES ══════════ -->
+<section id="parques">
+  <div class="section-title">LOS TRES PARQUES</div>
+  <div class="section-line"></div>
+  <p class="section-subtitle">Haz clic en cada parque para explorar sus atracciones</p>
+
+  <div class="parks-grid">
+
+    <!-- PORTAVENTURA PARK -->
+    <div class="park-card" onclick="openPark('portaventura')">
+      <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=800&q=80" alt="PortAventura Park">
+      <div class="park-overlay">
+        <span class="park-badge badge-green">PARQUE TEMÁTICO</span>
+        <div class="park-name">PortAventura Park</div>
+        <p class="park-desc">6 mundos temáticos, más de 40 atracciones y espectáculos para todos. El primer parque temático de España, abierto en 1995.</p>
+        <div class="park-stats">
+          <div class="stat"><div class="stat-val">52ha</div><div class="stat-lbl">Superficie</div></div>
+          <div class="stat"><div class="stat-val">40+</div><div class="stat-lbl">Atracciones</div></div>
+          <div class="stat"><div class="stat-val">6</div><div class="stat-lbl">Mundos</div></div>
+        </div>
+        <button class="park-btn btn-green">Explorar ↗</button>
+      </div>
+    </div>
+
+    <!-- CARIBE AQUATIC PARK -->
+    <div class="park-card" onclick="openPark('caribe')">
+      <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=800&q=80" alt="Caribe Aquatic Park">
+      <div class="park-overlay">
+        <span class="park-badge badge-blue">PARQUE ACUÁTICO</span>
+        <div class="park-name">Caribe Aquatic Park</div>
+        <p class="park-desc">Un oasis tropical de toboganes, olas y playas artificiales. La experiencia caribeña más refrescante de Europa, abierto en verano.</p>
+        <div class="park-stats">
+          <div class="stat"><div class="stat-val">30+</div><div class="stat-lbl">Atracciones</div></div>
+          <div class="stat"><div class="stat-val">5</div><div class="stat-lbl">Piscinas</div></div>
+          <div class="stat"><div class="stat-val">Verano</div><div class="stat-lbl">Temporada</div></div>
+        </div>
+        <button class="park-btn btn-blue">Explorar ↗</button>
+      </div>
+    </div>
+
+    <!-- FERRARI LAND -->
+    <div class="park-card" onclick="openPark('ferrari')">
+      <img src="https://images.unsplash.com/photo-1449034446853-66c86144b0ad?w=800&q=80" alt="Ferrari Land">
+      <div class="park-overlay">
+        <span class="park-badge badge-red">FERRARI LAND</span>
+        <div class="park-name">Ferrari Land</div>
+        <p class="park-desc">El único parque temático de Europa dedicado exclusivamente a Ferrari. Velocidad, emoción y el rojo más icónico del mundo motor.</p>
+        <div class="park-stats">
+          <div class="stat"><div class="stat-val">16</div><div class="stat-lbl">Atracciones</div></div>
+          <div class="stat"><div class="stat-val">180km/h</div><div class="stat-lbl">Velocidad máx</div></div>
+          <div class="stat"><div class="stat-val">112m</div><div class="stat-lbl">Altura máx</div></div>
+        </div>
+        <button class="park-btn btn-red">Explorar ↗</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ INFO RESORT ══════════ -->
+<div class="resort-section" id="resort">
+  <div class="resort-inner">
+    <div class="section-title">EL RESORT</div>
+    <div class="section-line"></div>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-icon">🏨</div>
+        <div class="info-title">Hoteles Temáticos</div>
+        <div class="info-text">Más de 2.700 habitaciones repartidas en hoteles 4 y 5 estrellas con acceso directo a los parques: Gold River, Colorado Creek, PortAventura, Caribe, Mansión de Lucy…</div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🍽️</div>
+        <div class="info-title">Gastronomía</div>
+        <div class="info-text">Más de 60 puntos de restauración con cocina mexicana, mediterránea, asiática, americana y mucho más. Desde street food hasta restaurantes de autor.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🎭</div>
+        <div class="info-title">Espectáculos</div>
+        <div class="info-text">Cada temporada estrena nuevos shows: musicales, acrobacias, cabalgatas, espectáculos de drones nocturnos y los míticos eventos de Halloween y Navidad.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">📍</div>
+        <div class="info-title">Ubicación</div>
+        <div class="info-text">Situado en Salou y Vila-seca, Tarragona (Costa Daurada). A 1 hora de Barcelona, con conexión directa en tren de Cercanías y autobús.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">☀️</div>
+        <div class="info-title">Temporada</div>
+        <div class="info-text">Abierto prácticamente todo el año. PortAventura Park opera desde marzo hasta enero, con temporadas especiales de Halloween (oct) y Navidad (dic-ene).</div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">📱</div>
+        <div class="info-title">App Oficial</div>
+        <div class="info-text">Con la app de PortAventura puedes ver tiempos de espera en tiempo real, reservar restaurantes, usar colas virtuales (Virtual Lane) y hacer check-in en el hotel.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ HISTORIA ══════════ -->
+<section id="historia">
+  <div class="section-title">HISTORIA</div>
+  <div class="section-line"></div>
+  <div style="position:relative; padding-left:2rem; border-left: 2px solid rgba(245,166,35,.3);">
+    <div style="margin-bottom:2.5rem;">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--oro)">1 de mayo · 1995</div>
+      <div style="font-weight:600;margin:.3rem 0">Apertura de PortAventura Park</div>
+      <div style="color:rgba(255,255,255,.6);font-size:.9rem">El primer parque temático de España abre sus puertas con 6 mundos temáticos y Dragon Khan como atracción estrella. Una revolución en el ocio europeo.</div>
+    </div>
+    <div style="margin-bottom:2.5rem;">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--oro)">2002</div>
+      <div style="font-weight:600;margin:.3rem 0">Apertura de Caribe Aquatic Park</div>
+      <div style="color:rgba(255,255,255,.6);font-size:.9rem">El resort se expande con un parque acuático tropical que añade toboganes, piscinas de olas y playas artificiales.</div>
+    </div>
+    <div style="margin-bottom:2.5rem;">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--oro)">2012</div>
+      <div style="font-weight:600;margin:.3rem 0">Inaugura Shambhala</div>
+      <div style="color:rgba(255,255,255,.6);font-size:.9rem">La hypercoaster más alta, rápida y con mayor caída de Europa. Tres récords continentales de golpe. PortAventura se coloca en el mapa mundial de las montañas rusas.</div>
+    </div>
+    <div style="margin-bottom:2.5rem;">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--oro)">2017</div>
+      <div style="font-weight:600;margin:.3rem 0">Nace Ferrari Land</div>
+      <div style="color:rgba(255,255,255,.6);font-size:.9rem">Inversión de 100 millones de euros para crear el único parque europeo dedicado a Ferrari. Red Force se convierte en el acelerador vertical más alto y rápido del continente.</div>
+    </div>
+    <div style="margin-bottom:2.5rem;">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--oro)">2023</div>
+      <div style="font-weight:600;margin:.3rem 0">UNCHARTED: El Enigma de Penitence</div>
+      <div style="color:rgba(255,255,255,.6);font-size:.9rem">La última gran atracción del parque: una montaña rusa en la oscuridad llena de sorpresas y tecnología inmersiva de última generación.</div>
+    </div>
+    <div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--oro)">2025 · 30 ANIVERSARIO</div>
+      <div style="font-weight:600;margin:.3rem 0">El aniversario más especial</div>
+      <div style="color:rgba(255,255,255,.6);font-size:.9rem">Decoración festiva, desfile completamente renovado, nuevo espectáculo nocturno con drones, shows renovados y mucho más para celebrar tres décadas de emociones.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ VISITA ══════════ -->
+<section id="visita" style="background:rgba(255,255,255,.02);border-radius:24px;margin-bottom:4rem;">
+  <div class="section-title">PLANIFICA TU VISITA</div>
+  <div class="section-line"></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;">
+    <div style="padding:1.5rem;background:rgba(200,16,46,.1);border:1px solid rgba(200,16,46,.3);border-radius:16px;">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:#ff4060;margin-bottom:.8rem">🎢 MEJORES ATRACCIONES</div>
+      <ul style="color:rgba(255,255,255,.7);font-size:.85rem;line-height:2;list-style:none;">
+        <li>→ Shambhala (hypercoaster récord)</li>
+        <li>→ Dragon Khan (8 loopings)</li>
+        <li>→ Red Force (180 km/h, 112m)</li>
+        <li>→ Furius Baco (135 km/h en 3s)</li>
+        <li>→ Hurakan Condor (caída libre)</li>
+        <li>→ UNCHARTED (oscuridad total)</li>
+      </ul>
+    </div>
+    <div style="padding:1.5rem;background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.3);border-radius:16px;">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--oro);margin-bottom:.8rem">💡 CONSEJOS</div>
+      <ul style="color:rgba(255,255,255,.7);font-size:.85rem;line-height:2;list-style:none;">
+        <li>→ Llega al abrir para menos colas</li>
+        <li>→ Usa la app para tiempos de espera</li>
+        <li>→ Compra el pase Express en picos</li>
+        <li>→ Alójate en el resort para acceso VIP</li>
+        <li>→ Evita fines de semana en temporada</li>
+        <li>→ Reserva restaurantes con antelación</li>
+      </ul>
+    </div>
+    <div style="padding:1.5rem;background:rgba(0,183,204,.1);border:1px solid rgba(0,183,204,.3);border-radius:16px;">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--turquesa);margin-bottom:.8rem">📅 TEMPORADAS ESPECIALES</div>
+      <ul style="color:rgba(255,255,255,.7);font-size:.85rem;line-height:2;list-style:none;">
+        <li>→ Primavera: apertura de temporada</li>
+        <li>→ Verano: Caribe Aquatic abierto</li>
+        <li>→ Octubre: Halloween en PA</li>
+        <li>→ Diciembre: Navidad en PA</li>
+        <li>→ Horario nocturno ampliado en verano</li>
+        <li>→ Espectáculo FiestAventura nocturno</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="footer-logo">PortAventura World</div>
+  <div class="footer-author">Página creada por <strong>Samuel Méndez Cañete</strong></div>
+  <div class="footer-location">Salou & Vila-seca · Tarragona, Costa Daurada, España · 30 Aniversario 2025</div>
+  <div style="margin-top:1.5rem;font-size:.7rem;color:rgba(255,255,255,.2);">
+    Este sitio es un proyecto educativo. Todas las marcas pertenecen a PortAventura World y Ferrari.
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════ MODALES ════════════════════════════════════ -->
+
+<!-- MODAL PORTAVENTURA PARK -->
+<div class="modal-overlay" id="modal-portaventura">
+  <div class="modal">
+    <div class="modal-header">
+      <img src="https://images.unsplash.com/photo-1579487785973-74d2ca7abdd5?w=1200&q=80" alt="PortAventura Park">
+      <div class="modal-header-overlay"><div class="modal-title">PortAventura Park</div></div>
+      <button class="modal-close" onclick="closePark('portaventura')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-intro">El parque temático más grande de España. Con 52 hectáreas y 6 mundos temáticos distintos, PortAventura Park ofrece más de 40 atracciones, espectáculos continuos y gastronomía internacional. Desde 1995, es el referente del ocio familiar en Europa.</p>
+      <div class="modal-stats-row">
+        <div class="modal-stat"><div class="modal-stat-val">1995</div><div class="modal-stat-lbl">Inauguración</div></div>
+        <div class="modal-stat"><div class="modal-stat-val">52 ha</div><div class="modal-stat-lbl">Superficie</div></div>
+        <div class="modal-stat"><div class="modal-stat-val">40+</div><div class="modal-stat-lbl">Atracciones</div></div>
+        <div class="modal-stat"><div class="modal-stat-val">6</div><div class="modal-stat-lbl">Mundos</div></div>
+        <div class="modal-stat"><div class="modal-stat-val">+5 km</div><div class="modal-stat-lbl">Montañas rusas</div></div>
+      </div>
+      <div class="attractions-title">🎢 ATRACCIONES PRINCIPALES</div>
+      <div class="attractions-grid">
+        <div class="attr-card" onclick="openAttr('shambhala')">
+          <img src="https://images.unsplash.com/photo-1471189700810-d1c4bee0c45c?w=400&q=80" alt="Shambhala">
+          <div class="attr-info">
+            <div class="attr-name">Shambhala</div>
+            <div class="attr-zone">China</div>
+            <span class="attr-intensity int-extreme">EXTREMA</span>
+            <div class="attr-more">Toca para ver características →</div>
+          </div>
+        </div>
+        <div class="attr-card" onclick="openAttr('dragonkhan')">
+          <img src="https://images.unsplash.com/photo-1563370351-7f00fc70a1a8?w=400&q=80" alt="Dragon Khan">
+          <div class="attr-info">
+            <div class="attr-name">Dragon Khan</div>
+            <div class="attr-zone">China</div>
+            <span class="attr-intensity int-extreme">EXTREMA</span>
+            <div class="attr-more">Toca para ver características →</div>
+          </div>
+        </div>
+        <div class="attr-card" onclick="openAttr('furiusbaco')">
+          <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=400&q=80" alt="Furius Baco">
+          <div class="attr-info">
+            <div class="attr-name">Furius Baco</div>
+            <div class="attr-zone">Mediterrània</div>
+            <span class="attr-intensity int-extreme">EXTREMA</span>
+            <div class="attr-more">Toca para ver características →</div>
+          </div>
+        </div>
+        <div class="attr-card" onclick="openAttr('hurakan')">
+          <img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=400&q=80" alt="Hurakan Condor">
+          <div class="attr-info">
+            <div class="attr-name">Hurakan Condor</div>
+            <div class="attr-zone">México</div>
+            <span class="attr-intensity int-extreme">EXTREMA</span>
+            <div class="attr-more">Toca para ver características →</div>
+          </div>
+        </div>
+        <div class="attr-card" onclick="openAttr('uncharted')">
+          <img src="https://images.unsplash.com/photo-1550355291-bbee04a92027?w=400&q=80" alt="Uncharted">
+          <div class="attr-info">
+            <div class="attr-name">UNCHARTED</div>
+            <div class="attr-zone">Far West</div>
+            <span class="attr-intensity int-moderate">MODERADA</span>
+            <div class="attr-more">Toca para ver características →</div>
+          </div>
+        </div>
+        <div class="attr-card" onclick="openAttr('tutuki')">
+          <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=400&q=80" alt="Tutuki Splash">
+          <div class="attr-info">
+            <div class="attr-name">Tutuki Splash</div>
+            <div class="attr-zone">Polynesia</div>
+            <span class="attr-intensity int-moderate">MODERADA</span>
+            <div class="attr-more">Toca para ver características →</div>
+          </div>
+        </div>
+        <div class="attr-card" onclick="openAttr('stampida')">
+          <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?w=400&q=80" alt="Stampida">
+          <div class="attr-info">
+            <div class="attr-name">Stampida</div>
+            <div class="attr-zone">Far West</div>
+            <span class="attr-intensity int-moderate">MODERADA</span>
+            <div class="attr-more">Toca para ver características →</div>
+          </div>
+        </div>
+        <div class="attr-card" onclick="openAttr('sesamo')">
+          <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&q=80" alt="SésamoAventura">
+          <div class="attr-info">
+            <div class="attr-name">SésamoAventura</div>
+            <div class="attr-zone">Zona temática infantil</div>
+            <span class="attr-intensity int-family">FAMILIAR</span>
+            <div class="attr-more">Toca para ver características →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CARIBE -->
+<div class="modal-overlay" id="modal-caribe">
+  <div class="modal">
+    <div class="modal-header">
+      <img src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?w=1200&q=80" alt="Caribe Aquatic Park">
+      <div class="modal-header-overlay"><div class="modal-title">Caribe Aquatic Park</div></div>
+      <button class="modal-close" onclick="closePark('caribe')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-intro">El parque acuático más refrescante de PortAventura World. Inspirado en el Caribe más tropical, ofrece toboganes de adrenalina, rápidos, playas de arena, piscinas de olas y zonas de relax. Abierto en temporada de verano.</p>
+      <div class="modal-stats-row">
+        <div class="modal-stat"><div class="modal-stat-val">2002</div><div class="modal-stat-lbl">Apertura</div></div>
+        <div class="modal-stat"><div class="modal-stat-val">30+</div><div class="modal-stat-lbl">Atracciones</div></div>
+        <div class="modal-stat"><div class="modal-stat-val">5</div><div class="modal-stat-lbl">Piscinas</div></div>
+        <div class="modal-stat"><div class="modal-stat-val">Verano</div><div class="modal-stat-lbl">Temporada</div></div>
+      </div>
+      <div class="attractions-title">🌊 ATRACCIONES PRINCIPALES</div>
+      <div class="attractions-grid">
+        <div class="attr-card" onclick="openAttr('kingkong')">
+          <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=400&q=80" alt="King Khajuna">
+          <div class="attr-info">
+            <div class="attr-name">King Khajuna</div>
+            <div class="attr-zone">Tobogán extremo</div>
+            <span class="attr-intensity int-extreme">EXTREMA</span>
+            <div class="attr-more">Toca para ver características →</div>
+          </div>
+        </div>
+        <div class="attr-card" onclick="openAttr('cariberiver')">
+          <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=400&q=80" alt="Caribe Rapids">
+          <div class="attr-info">
+            <div class="attr-name">Caribe Rapids</div>
+            <div class="attr-zone">Rápidos</div>
+            <span class="attr-intensity int-moderate">MODERADA</span>
+            <div class="attr-more">Toca para ver características →</div>
+          </div>
+        </div>
+        <div class="attr-card" onclick="openAttr('wavehouse')">
+          <img src="https://images.unsplash.com/photo-1572304024834-9b0e4ac9948f?w=400&q=80" alt="Wave House">
+          <div class="attr-info">
+            <div class="attr-name">Wave House</div>
+            <div class="attr-zone">Surf extremo</div>
+            <span class="attr-intensity int-extreme">EXTREMA</span>
+            <div class="attr-more">Toca para ver características →</div>
+          </div>
+        </div>
+        <div class="attr-card" onclick="openAttr('olascaribe')">
+          <img src="https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=400&q=80" alt="Playa de Olas">
+          <div class="attr-info">
+            <div class="attr-name">Playa de Olas</div>
+            <div class="attr-zone">Piscina temática</div>
+            <span class="attr-intensity int-family">FAMILIAR</span>
+            <div class="attr-more">Toca para ver características →</div>
+          </div>
+        </div>
+        <div class="attr-card" onclick="openAttr('tama')">
+          <img src="https://images.unsplash.com/photo-1519748771451-a94c596fad67?w=400&q=80" alt="Tami Tami">
+          <div class="attr-info">
+            <div class="attr-name">Zona Infantil Tami</div>
+            <div class="attr-zone">Área niños</div>
+            <span class="attr-intensity int-family">FAMILIAR</span>
+            <div class="attr-more">Toca para ver características →</div>
+          </div>
+        </div>
+        <div class="attr-card" onclick="openAttr('rioapache')">
+          <img src="https://images.unsplash.com/photo-1559494007-9f5847c49d94?w=400&q=80" alt="Río Apache">
+          <div class="attr-info">
+            <div class="attr-name">Río Apache</div>
+            <div class="attr-zone">Río lento</div>
+            <span class="attr-intensity int-family">FAMILIAR</span>
+            <div class="attr-more">Toca para ver características →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL FERRARI -->
+<div class="modal-overlay" id="modal-ferrari">
+  <div class="modal">
+    <div class="modal-header">
+      <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200&q=80" alt="Ferrari Land">
+      <div class="modal-header-overlay"><div class="modal-title">Ferrari Land</div></div>
+      <button class="modal-close" onclick="closePark('ferrari')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-intro">El único parque temático de Europa dedicado al universo Ferrari. Con una inversión de 100 millones de euros y 70.000 m², Ferrari Land es sinónimo de velocidad, adrenalina y la emoción de la Fórmula 1. Desde 2017, todos pueden sentir lo que es conducir un Ferrari.</p>
+      <div class="modal-stats-row">
+        <div class="modal-stat"><div class="modal-stat-val">2017</div><div class="modal-stat-lbl">Apertura</div></div>
+        <div class="modal-stat"><div class="modal-stat-val">70.000m²</div><div class="modal-stat-lbl">Superficie</div></div>
+        <div class="modal-stat"><div class="modal-stat-val">16</div><div class="modal-stat-lbl">Atracciones</div></div>
+        <div class="modal-stat"><div class="modal-stat-val">100M€</div><div class="modal-stat-lbl">Inversión</div></div>
+        <div class="modal-stat"><div class="modal-stat-val">Único</div><div class="modal-stat-lbl">En Europa</div></div>
+      </div>
+      <div class="attractions-title">🏎️ ATRACCIONES PRINCIPALES</div>
+      <div class="attractions-grid">
+        <div class="attr-card" onclick="openAttr('redforce')">
+          <img src="https://images.unsplash.com/photo-1449034446853-66c86144b0ad?w=400&q=80" alt="Red Force">
+          <div class="attr-info">
+            <div class="attr-name">Red Force</div>
+            <div class="attr-zone">Acelerador vertical</div>
+            <span class="attr-intensity int-extreme">EXTREMA</span>
+            <div class="attr-more">Toca para ver características →</div>
+          </div>
+        </div>
+        <div class="attr-card" onclick="openAttr('thrilltt')">
+          <img src="https://images.unsplash.com/photo-1507034589631-9433cc6bc453?w=400&q=80" alt="Thrill Towers">
+          <div class="attr-info">
+            <div class="attr-name">Thrill Towers</div>
+            <div class="attr-zone">Torres de caída</div>
+            <span class="attr-intensity int-extreme">EXTREMA</span>
+            <div class="attr-more">Toca para ver características →</div>
+          </div>
+        </div>
+        <div class="attr-card" onclick="openAttr('flyingdreams')">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Flying Dreams">
+          <div class="attr-info">
+            <div class="attr-name">Flying Dreams</div>
+            <div class="attr-zone">Simulador aéreo</div>
+            <span class="attr-intensity int-moderate">MODERADA</span>
+            <div class="attr-more">Toca para ver características →</div>
+          </div>
+        </div>
+        <div class="attr-card" onclick="openAttr('racingleg')">
+          <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=400&q=80" alt="Racing Legends">
+          <div class="attr-info">
+            <div class="attr-name">Racing Legends</div>
+            <div class="attr-zone">Cine 4D</div>
+            <span class="attr-intensity int-family">FAMILIAR</span>
+            <div class="attr-more">Toca para ver características →</div>
+          </div>
+        </div>
+        <div class="attr-card" onclick="openAttr('juniorrf')">
+          <img src="https://images.unsplash.com/photo-1566008898706-14fc2bf3f069?w=400&q=80" alt="Junior Red Force">
+          <div class="attr-info">
+            <div class="attr-name">Junior Red Force</div>
+            <div class="attr-zone">Montaña rusa infantil</div>
+            <span class="attr-intensity int-family">FAMILIAR</span>
+            <div class="attr-more">Toca para ver características →</div>
+          </div>
+        </div>
+        <div class="attr-card" onclick="openAttr('pitstop')">
+          <img src="https://images.unsplash.com/photo-1619778022689-be8e4db58064?w=400&q=80" alt="Pit Stop Record">
+          <div class="attr-info">
+            <div class="attr-name">Pit Stop Record</div>
+            <div class="attr-zone">Juego interactivo</div>
+            <span class="attr-intensity int-family">FAMILIAR</span>
+            <div class="attr-more">Toca para ver características →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ MODALES DE ATRACCIONES ════ -->
+<div class="attr-modal-overlay" id="attr-modal">
+  <div class="attr-modal">
+    <div class="attr-modal-header">
+      <img id="attr-img" src="" alt="">
+      <div class="attr-modal-header-overlay"><div class="attr-modal-title" id="attr-title"></div></div>
+      <button class="attr-close" onclick="closeAttr()">✕</button>
+    </div>
+    <div class="attr-modal-body">
+      <p class="attr-modal-desc" id="attr-desc"></p>
+      <div class="char-grid" id="attr-chars"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ SCRIPTS ════════ -->
+<script>
+  // Generar estrellas de fondo
+  const starsEl = document.getElementById('stars');
+  for(let i=0;i<120;i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random()*2.5+.5;
+    s.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${2+Math.random()*3}s`;
+    starsEl.appendChild(s);
+  }
+
+  // Abrir/cerrar modales de parques
+  function openPark(p) {
+    document.getElementById('modal-'+p).classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closePark(p) {
+    document.getElementById('modal-'+p).classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.modal-overlay').forEach(m => {
+    m.addEventListener('click', e => { if(e.target === m) { m.classList.remove('active'); document.body.style.overflow=''; } });
+  });
+
+  // Datos de atracciones
+  const attrs = {
+    shambhala: {
+      name: 'Shambhala', img: 'https://images.unsplash.com/photo-1563370351-7f00fc70a1a8?w=900&q=80',
+      desc: 'Shambhala es la hypercoaster más espectacular de Europa, situada en el área de China de PortAventura Park. Inaugurada el 12 de mayo de 2012, batió tres récords europeos de golpe: la más alta, la que tiene la mayor caída y la más rápida del continente. Con 76 metros de altura y una caída de 78 metros, genera sensaciones de ingravidez únicas gracias a sus múltiples colinas de airtime. El viaje dura más de 2 minutos de pura adrenalina.',
+      chars: [['Altura','76 metros'],['Velocidad máx','134 km/h'],['Caída máx','78 metros'],['Duración','2 min +'],['Apertura','12 mayo 2012'],['Altura mínima','1,40 m (solo) / 1,20 m (adulto)'],['Intensidad','EXTREMA'],['Zona','China']]
+    },
+    dragonkhan: {
+      name: 'Dragon Khan', img: 'https://images.unsplash.com/photo-1471189700810-d1c4bee0c45c?w=900&q=80',
+      desc: 'La atracción más emblemática de PortAventura Park. Abrió el 1 de mayo de 1995, el mismo día que el parque. Con 8 loopings completos y una altura de 45 metros, Dragon Khan fue durante años la montaña rusa con más inversiones del mundo. El rugido del dragón al pasar sobre tu cabeza, la velocidad de 110 km/h y la sensación de los ocho loopings la convierten en una leyenda del mundo de los parques de atracciones. Ha recibido una revisión completa en 2025.',
+      chars: [['Altura','45 metros'],['Velocidad máx','110 km/h'],['Nº de loopings','8'],['Longitud','1.285 metros'],['Apertura','1 mayo 1995'],['Altura mínima','1,40 m'],['Intensidad','EXTREMA'],['Zona','China']]
+    },
+    furiusbaco: {
+      name: 'Furius Baco', img: 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=900&q=80',
+      desc: 'Furius Baco es una de las montañas rusas más rápidas de Europa. Ubicada en el área de Mediterrània, esta Wing Coaster (los pasajeros viajan con los pies colgando a los lados de la vía) alcanza los 135 km/h en tan solo 3 segundos gracias a su sistema de lanzamiento hidráulico. Es el punto de partida ideal para los amantes de la velocidad. La sensación de ser catapultado de forma horizontal es absolutamente única.',
+      chars: [['Velocidad','135 km/h'],['Aceleración','0-135 en 3 seg'],['Tipo','Wing Coaster'],['Sistema','Lanzamiento hidráulico'],['Apertura','2007'],['Altura mínima','1,40 m'],['Intensidad','EXTREMA'],['Zona','Mediterrània']]
+    },
+    hurakan: {
+      name: 'Hurakan Condor', img: 'https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=900&q=80',
+      desc: 'La atracción de caída libre más alta de España. Hurakan Condor te lleva hasta 100 metros de altura y te deja caer en caída libre vertical. Durante el ascenso, podrás contemplar unas vistas impresionantes de todo el parque y la Costa Daurada. La caída dura apenas unos segundos, pero genera una sensación de ingravidez absoluta. Es una experiencia que no tiene igual y que acelera el pulso incluso antes de subir.',
+      chars: [['Altura','100 metros'],['Caída','Libre vertical'],['Vistas','Costa Daurada'],['Capacidad','16 personas/viaje'],['Altura mínima','1,30 m'],['Duración caída','~3 segundos'],['Intensidad','EXTREMA'],['Zona','México']]
+    },
+    uncharted: {
+      name: 'UNCHARTED: El Enigma de Penitence', img: 'https://images.unsplash.com/photo-1550355291-bbee04a92027?w=900&q=80',
+      desc: 'La atracción más reciente de PortAventura Park (2023). UNCHARTED es una montaña rusa que se desarrolla completamente en la oscuridad, en el área del Far West del parque. Llena de giros, frenadas inesperadas, efectos especiales y sorpresas de todo tipo, es de intensidad media pero extremadamente divertida. Perfecta para quienes no se atreven aún con las grandes montañas rusas pero quieren vivir una experiencia inmersiva e impactante.',
+      chars: [['Tipo','Indoor coaster'],['Apertura','2023'],['Temática','Far West / misterio'],['Intensidad','MODERADA'],['Público','Desde 12 años'],['Oscuridad','Total'],['Efectos','Luz, sonido, atmósfera'],['Zona','Far West']]
+    },
+    tutuki: {
+      name: 'Tutuki Splash', img: 'https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=900&q=80',
+      desc: 'Una atracción acuática en barco dentro de PortAventura Park, ubicada en el área de Polynesia. El barco desciende por una gran caída de agua y empapa a todos sus pasajeros. Ideal para refrescarse en verano. La tematización polinesia, con cascadas y selva tropical, hacen del recorrido una experiencia visualmente espectacular antes del gran chapuzón final.',
+      chars: [['Tipo','Barco acuático'],['Mojado','Sí, bastante'],['Zona','Polynesia'],['Caída','Gran descenso final'],['Altura mínima','0,90 m (solo) / 0,60 m (adulto)'],['Intensidad','MODERADA'],['Público','Familiar'],['Temporada','Primavera-otoño']]
+    },
+    stampida: {
+      name: 'Stampida', img: 'https://images.unsplash.com/photo-1573164713988-8665fc963095?w=900&q=80',
+      desc: 'La montaña rusa de madera de PortAventura Park, en el área del Far West. Con dos circuitos paralelos que corren a la vez (circuito azul y rojo), Stampida genera una sensación de carrera y competición con el tren de al lado. La madera cruje y vibra, creando una experiencia clásica e inconfundible. En 2025 se renovaron las primeras curvas con vías de acero para suavizar el recorrido.',
+      chars: [['Material','Madera y acero (mixta)'],['Circuitos','2 paralelos (carreras)'],['Altura','30 metros'],['Velocidad','90 km/h'],['Zona','Far West'],['Apertura','1995'],['Novedad 2025','Titan Track GCI en curva 1'],['Intensidad','MODERADA']]
+    },
+    sesamo: {
+      name: 'SésamoAventura', img: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=900&q=80',
+      desc: 'Un mundo completamente dedicado a los más pequeños, inspirado en los personajes de Barrio Sésamo (Elmo, Cookie Monster, Big Bird y amigos). Con atracciones suaves, juegos interactivos, espectáculos y oportunidades de fotos con los personajes, SésamoAventura es el paraíso infantil del parque. Los adultos también disfrutan de la nostalgia y la magia del lugar.',
+      chars: [['Público','3-12 años'],['Personajes','Barrio Sésamo'],['Atracciones','Suaves e infantiles'],['Espectáculos','Shows con personajes'],['Zona','Área dedicada'],['Intensidad','FAMILIAR'],['Fotos','Con personajes'],['Destacado','Tami Tami coaster']]
+    },
+    // CARIBE
+    kingkong: {
+      name: 'King Khajuna', img: 'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=900&q=80',
+      desc: 'El tobogán más extremo de Caribe Aquatic Park. King Khajuna lanza a los participantes desde una gran altura en una caída casi vertical que genera sensaciones de caída libre. Es el tobogán más temido y más buscado del parque acuático. Requiere valentía y unos instantes de adrenalina pura antes de zambullirse en el agua.',
+      chars: [['Tipo','Tobogán vertical extremo'],['Altura','38 metros'],['Caída','Casi vertical'],['Intensidad','EXTREMA'],['Altura mínima','1,40 m'],['Mojado','Totalmente'],['Sensación','Caída libre'],['Público','Mayores 14 años recomendado']]
+    },
+    cariberiver: {
+      name: 'Caribe Rapids', img: 'https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=900&q=80',
+      desc: 'Los rápidos más emocionantes del parque acuático. En barcas circulares para grupos, el recorrido simula un río salvaje tropical con corrientes, salpicones y pequeñas caídas. Toda la familia sale empapada y riendo. Una de las atracciones más populares del parque acuático para grupos y familias.',
+      chars: [['Tipo','Rápidos en barca circular'],['Capacidad','6-8 personas por barca'],['Mojado','Sí, totalmente'],['Intensidad','MODERADA'],['Altura mínima','0,90 m'],['Público','Familiar'],['Duración','~5 minutos'],['Temática','Río tropical']]
+    },
+    wavehouse: {
+      name: 'Wave House', img: 'https://images.unsplash.com/photo-1572304024834-9b0e4ac9948f?w=900&q=80',
+      desc: 'La experiencia de surf más extrema dentro de un parque acuático. Wave House genera una ola artificial perfecta para practicar surf y bodyboard. Tanto principiantes como expertos pueden intentarlo, con diferentes niveles de dificultad. Hay monitores disponibles y es posible hacer sesiones privadas. Un espectáculo también para los que prefieren ver desde fuera.',
+      chars: [['Tipo','Ola artificial de surf'],['Dificultad','Varios niveles'],['Práctica','Surf / Bodyboard'],['Monitores','Disponibles'],['Mojado','Sí'],['Público','Desde 8 años'],['Intensidad','EXTREMA'],['Espectáculo','Para los de fuera']]
+    },
+    olascaribe: {
+      name: 'Playa de Olas', img: 'https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=900&q=80',
+      desc: 'La gran piscina de olas temática de Caribe Aquatic Park. Con olas generadas artificialmente de hasta 1 metro, simula perfectamente el mar del Caribe. Rodeada de arena, palmeras y ambiente tropical, es el espacio más familiar y concurrido del parque. Perfecta para relajarse o jugar entre olas con toda la familia.',
+      chars: [['Tipo','Piscina de olas artificial'],['Tamaño','Gran dimensión'],['Olas','Hasta 1 metro'],['Entorno','Arena y palmeras'],['Intensidad','FAMILIAR'],['Público','Toda la familia'],['Ambiente','Caribeño'],['Profundidad','Variable']]
+    },
+    tama: {
+      name: 'Zona Infantil Tami', img: 'https://images.unsplash.com/photo-1519748771451-a94c596fad67?w=900&q=80',
+      desc: 'El rincón más divertido de Caribe Aquatic Park para los más pequeños. Con toboganes de poca altura, cubos de agua, chorros, juegos acuáticos y zonas de chapoteo supervisadas, los niños pueden disfrutar del agua de forma segura y divertida. Una zona perfectamente equipada y vigilada para que los padres también puedan descansar.',
+      chars: [['Público','Niños hasta 12 años'],['Tipo','Zona de juegos acuáticos'],['Seguridad','Alta vigilancia'],['Toboganes','Suaves y seguros'],['Profundidad','Muy baja'],['Intensidad','FAMILIAR'],['Supervisión','Personal especializado'],['Apto','Desde bebés acompañados']]
+    },
+    rioapache: {
+      name: 'Río Apache', img: 'https://images.unsplash.com/photo-1559494007-9f5847c49d94?w=900&q=80',
+      desc: 'El río lento más relajante de Caribe Aquatic Park. Con una flotador o simplemente dejándote llevar, el Río Apache te lleva en un paseo tranquilo por todo el parque acuático, con paisajes tropicales, cascadas suaves y decoración temática. La opción perfecta para descansar entre atracción y atracción sin salir del agua.',
+      chars: [['Tipo','Río lento'],['Duración','~20 minutos vuelta completa'],['Flotadores','Incluidos'],['Intensidad','FAMILIAR'],['Público','Toda la familia'],['Profundidad','Poca'],['Temática','Apache/Tropical'],['Objetivo','Relajación']]
+    },
+    // FERRARI LAND
+    redforce: {
+      name: 'Red Force', img: 'https://images.unsplash.com/photo-1449034446853-66c86144b0ad?w=900&q=80',
+      desc: 'La atracción estrella de Ferrari Land y uno de los aceleradores verticales más impresionantes del mundo. Inaugurada en abril de 2017, Red Force simula la aceleración de un monoplaza de Fórmula 1: de 0 a 180 km/h en apenas 5 segundos gracias a sus motores de inducción lineal. Sube 112 metros en vertical y cae en picado. Su estación imita los boxes de Ferrari, los trenes parecen coches de F1 y hay gradas exteriores para que los espectadores vivan la adrenalina sin subir. El piloto de Ferrari Marc Gené afirmó que es lo más parecido a conducir un F1.',
+      chars: [['Altura','112 metros'],['Velocidad','180 km/h'],['Aceleración','0-180 en 5 segundos'],['Longitud','880 metros'],['Apertura','7 abril 2017'],['Altura mínima','1,40 m'],['Altura máxima','1,95 m'],['Fabricante','Intamin (Liechtenstein)']]
+    },
+    thrilltt: {
+      name: 'Thrill Towers', img: 'https://images.unsplash.com/photo-1507034589631-9433cc6bc453?w=900&q=80',
+      desc: 'Dos torres gemelas de rebote y caída libre en Ferrari Land, pintadas de rojo Ferrari. Una torre lanza hacia arriba de golpe (shot), la otra deja caer en caída libre (drop). Ambas alcanzan alturas de vértigo con unas vistas espectaculares de Ferrari Land y PortAventura Park. Una experiencia breve pero absolutamente extrema.',
+      chars: [['Tipo','Torres gemelas de caída/rebote'],['Modalidades','Shot (subida) + Drop (caída)'],['Altura','Varias decenas de metros'],['Color','Rojo Ferrari'],['Vistas','Ferrari Land completo'],['Intensidad','EXTREMA'],['Altura mínima','1,30 m'],['Duración','Breve e intensa']]
+    },
+    flyingdreams: {
+      name: 'Flying Dreams', img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80',
+      desc: 'Un simulador de vuelo en 360° dentro del edificio Ferrari Experience. Los participantes se recuestan en una plataforma que gira mientras la pantalla de 360° envolvente les lleva volando sobre Maranello, los circuitos de F1 y los paisajes más icónicos del mundo Ferrari. Una experiencia inmersiva, suave y visualmente deslumbrante, apta para toda la familia.',
+      chars: [['Tipo','Simulador de vuelo 360°'],['Pantalla','Envolvente / esférica'],['Temática','Universo Ferrari'],['Intensidad','MODERADA'],['Apto','Toda la familia'],['Ubicación','Ferrari Experience'],['Mareo','Posible sensibilidad'],['Público','Desde 6 años']]
+    },
+    racingleg: {
+      name: 'Racing Legends', img: 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=900&q=80',
+      desc: 'Una atracción de cine 4D dentro del edificio Ferrari Experience. Sentados en butacas móviles con efectos de viento, agua, movimiento y vibración, los visitantes viven un viaje por la historia de Ferrari y sus campeones de Fórmula 1. Es una experiencia muy dinámica y espectacular que combina el cine con la emoción física.',
+      chars: [['Tipo','Cine 4D'],['Efectos','Viento, agua, movimiento, olor'],['Duración','~10 minutos'],['Temática','Historia de Ferrari F1'],['Intensidad','FAMILIAR'],['Apto','Toda la familia'],['Mareo','Posible'],['Ubicación','Ferrari Experience']]
+    },
+    juniorrf: {
+      name: 'Junior Red Force', img: 'https://images.unsplash.com/photo-1566008898706-14fc2bf3f069?w=900&q=80',
+      desc: 'La versión infantil de Red Force, perfecta para que los más pequeños vivan la emoción Ferrari. Con una estética idéntica al tren original y tematización de Fórmula 1, los niños disfrutan de una montaña rusa de velocidad moderada que les prepara para las emociones fuertes del mundo del motor. Sin lanzamientos extremos, pero igualmente emocionante.',
+      chars: [['Tipo','Montaña rusa infantil'],['Temática','Ferrari F1'],['Velocidad','Moderada'],['Público','Niños 3-12 años'],['Altura mínima','Desde 90 cm'],['Intensidad','FAMILIAR'],['Color','Rojo Ferrari'],['Ubicación','Ferrari Land']]
+    },
+    pitstop: {
+      name: 'Pit Stop Record', img: 'https://images.unsplash.com/photo-1619778022689-be8e4db58064?w=900&q=80',
+      desc: 'Un juego interactivo en equipo que simula la parada en boxes de un coche de Fórmula 1. Los participantes deben cambiar los neumáticos y hacer las operaciones de pit stop lo más rápido posible, compitiendo contra otros equipos. Una actividad divertida, didáctica y perfecta para grupos y familias que quieren vivir de cerca el mundo de la F1.',
+      chars: [['Tipo','Juego interactivo en equipo'],['Temática','Pit Stop Fórmula 1'],['Público','Toda la familia'],['Participantes','Equipos'],['Objetivo','Cambiar neumáticos rápido'],['Intensidad','FAMILIAR'],['Didáctica','Alta'],['Competición','Sí, entre equipos']]
+    }
+  };
+
+  function openAttr(id) {
+    const a = attrs[id];
+    if(!a) return;
+    document.getElementById('attr-img').src = a.img;
+    document.getElementById('attr-title').textContent = a.name;
+    document.getElementById('attr-desc').textContent = a.desc;
+    const charsEl = document.getElementById('attr-chars');
+    charsEl.innerHTML = a.chars.map(([l,v]) => `<div class="char-item"><div class="char-label">${l}</div><div class="char-value">${v}</div></div>`).join('');
+    document.getElementById('attr-modal').classList.add('active');
+  }
+  function closeAttr() {
+    document.getElementById('attr-modal').classList.remove('active');
+  }
+  document.getElementById('attr-modal').addEventListener('click', e => {
+    if(e.target === document.getElementById('attr-modal')) closeAttr();
+  });
+
+  // Cerrar modales con ESC
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape') {
+      closeAttr();
+      document.querySelectorAll('.modal-overlay').forEach(m => { m.classList.remove('active'); });
+      document.body.style.overflow = '';
+    }
+  });
+</script>
+</body>
+</html>
